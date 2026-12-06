@@ -3,17 +3,17 @@
   <object class="GtkMenu" id="menu">
     <child>
       <object class="GtkMenuItem" id="logout">
-        <property name="label">󰍃   Se déconnecter</property>
+        <property name="label">󰍃  Se déconnecter</property>
       </object>
     </child>
     <child>
       <object class="GtkMenuItem" id="suspend">
-        <property name="label">󰒲   Mettre en veille</property>
+        <property name="label">󰒲  Mettre en veille</property>
       </object>
     </child>
     <child>
       <object class="GtkMenuItem" id="reboot">
-        <property name="label">󰜉   Redémarrer</property>
+        <property name="label">󰜉  Redémarrer</property>
       </object>
     </child>
     <child>
@@ -21,7 +21,7 @@
     </child>
     <child>
       <object class="GtkMenuItem" id="shutdown">
-        <property name="label">󰐥   Éteindre</property>
+        <property name="label">󰐥  Éteindre</property>
       </object>
     </child>
   </object>

@@ -272,27 +272,66 @@ button {
   }
 }
 
-/* menu du bouton d'extinction (power_menu.xml) */
-menu {
+/* menu du bouton d'extinction (power_menu.xml)
+   Ce n'est pas une fenêtre Hyprland (pas de bordure Hyprland) mais un menu GTK
+   stylé par le thème Breeze, qui ajoute :
+   - un cadre bleu #3daee9 sur l'élément survolé (menu menuitem:hover) ;
+   - une ombre autour de la fenêtre popup ;
+   - des flèches de défilement (menu > arrow) avec une marge négative de
+     -1.5mm qui viennent se dessiner par-dessus le premier élément.
+   On neutralise ces trois points ici. */
+window.popup,
+window.popup decoration,
+.csd.popup decoration,
+.popup decoration {
+  border: none;
+  box-shadow: none;
+  margin: 0;
+}
+
+menu,
+.menu {
   background-color: #372d20;
-  border: 1px solid @pink;
-  border-radius: 6px;
-  padding: 4px 0;
+  border: none;
+  border-radius: 4px;
+  box-shadow: none;
+  padding: 6px 0;          /* marge haut/bas pour que rien ne touche les bords */
 }
 
-menu menuitem {
+menu menuitem,
+.menu menuitem {
   color: @text;
-  padding: 6px 14px;
-  font-size: 15px;
+  font-size: 14px;
+  min-height: 26px;        /* hauteur fixe suffisante pour l'icône et le texte */
+  padding: 0 14px;
+  border: none;            /* Breeze met 1px transparent */
+  border-radius: 0;
 }
 
-menu menuitem:hover {
+menu menuitem:hover,
+.menu menuitem:hover {
   background-color: rgba(235, 19, 91, 0.25);   /* @pink léger */
   color: @text;
+  border: none;            /* supprime le cadre bleu de Breeze */
 }
 
-menu separator {
-  background-color: rgba(221, 213, 196, 0.2);
-  margin: 4px 8px;
+menu menuitem:backdrop,
+menu menuitem:backdrop:hover {
+  color: @text;
+  background-color: transparent;
+}
+
+menu separator,
+.menu separator {
+  background-color: rgba(221, 213, 196, 0.15);
   min-height: 1px;
+  margin: 4px 10px;
+}
+
+/* flèches de défilement : plus de marge négative qui chevauche les éléments */
+menu > arrow,
+.menu > arrow {
+  margin: 0;
+  border: none;
+  background-color: #372d20;
 }
