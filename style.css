@@ -31,8 +31,8 @@ window#waybar {
   background-color: transparent;
   background-image: linear-gradient(
     135deg,
-    rgba(55, 45, 32, 0.85),   /* #372d20 */
-    rgba(89, 59, 37, 0.85)    /* #593b25 */
+    #211a12,   /* opaque, plus sombre (avant : #372d20 à 85 %) */
+    #35241a    /* opaque, plus sombre (avant : #593b25 à 85 %) */
   );
   /*border-bottom: 0;*/
   /*color: @text;*/
@@ -91,8 +91,8 @@ button {
   font-size: 18px;
   color: transparent;
   background-image: url("arch-gradient.png");
-  min-width: 18px;
-  background-size: 18px 18px;   /* ≈ taille des autres icônes à 17px */
+  min-width: 21px;
+  background-size: 21px 21px;
   background-repeat: no-repeat;
   background-position: center;
   background-origin: content-box;
@@ -203,15 +203,25 @@ button {
 #custom-bluetooth:hover,
 #bluetooth:hover,
 #network:hover,
+#pulseaudio:hover,
 #idle_inhibitor:hover,
 #custom-swaync:hover,
 #backlight:hover,
 #wireplumber:hover {
-  color: @color1;
+  color: @pink;   /* même rose que les workspaces */
+}
+
+/* survol : seule l'icône change, en fondu doux vers le rose */
+#clock,
+#battery,
+#bluetooth,
+#network,
+#pulseaudio {
+  transition: color 250ms ease-in-out;
 }
 
 #clock {
-  font-size: 17px;
+  font-size: 15px;
 }
 
 /* icônes de droite : même taille pour qu'elles soient alignées */
@@ -220,6 +230,17 @@ button {
 #network,
 #pulseaudio {
   font-size: 19px;
+}
+
+/* l'icône de volume déborde à droite de sa largeur de caractère (≈ 11 px
+   pour un dessin de ≈ 20 px) : plus d'espace à droite pour ne pas toucher l'heure */
+#pulseaudio {
+  padding: 0 14px 0 10px;
+}
+
+/* un peu plus d'espace entre le Wi-Fi et le son */
+#network {
+  padding-right: 16px;
 }
 
 #custom-power {

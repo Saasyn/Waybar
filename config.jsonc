@@ -179,7 +179,9 @@
         //"format-alt": "{ifname}: {ipaddr}/{cidr}"
     },
     "pulseaudio": {
-        // "scroll-step": 1, // %, can be a float
+        // molette : volume ±5 % (géré par Waybar, plafonné à 100 %)
+        "scroll-step": 5,
+        "max-volume": 100,
         "format": "{icon}",
         "format-bluetooth": "{icon}",
         "format-bluetooth-muted": "󰝟 {icon}",
@@ -195,7 +197,11 @@
             "car": "",
             "default": ["", "", ""]
         },
-        "on-click": "pavucontrol"
+        // clic gauche : ouvre/ferme pavucontrol sur l'onglet des sorties
+        // (choix du périphérique + curseur de volume)
+        "on-click": "pkill -x pavucontrol || pavucontrol -t 3",
+        // clic droit : coupe / remet le son
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
     },
     "custom/media": {
         "format": "{icon} {text}",
