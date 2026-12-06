@@ -3,7 +3,7 @@
     "reload_style_on_change": true,
     // "layer": "top", // Waybar at top layer
     // "position": "bottom", // Waybar position (top|bottom|left|right)
-    "height": 30, // Waybar height (to be removed for auto height)
+    "height": 35, // Waybar height (to be removed for auto height)
     // "width": 1280, // Waybar width
     "spacing": 4, // Gaps between modules (4px)
     // Choose the order of the modules
@@ -19,22 +19,16 @@
 	"clock#date"
     ],
     "modules-right": [
-        //"mpd",
-        //"idle_inhibitor",
-        "pulseaudio",
-        "network",
-        //"power-profiles-daemon",
-        //"cpu",
-        //"memory",
-        //"temperature",
-        //"backlight",
-        //"keyboard-state",
-        //"sway/language",
+        // ordre demandé : bluetooth, batterie, wifi, son, heure (+ extinction)
+        "bluetooth",
         "battery",
         "battery#bat2",
+        "network",
+        "pulseaudio",
         "clock#time",
-        //"tray",
         "custom/power"
+        // modules désactivés : mpd, idle_inhibitor, power-profiles-daemon, cpu,
+        // memory, temperature, backlight, keyboard-state, sway/language, tray
     ],
 
     "custom/arch": {
@@ -42,22 +36,10 @@
 	"tooltip": false
      },
     // Modules configuration
-    // "hyprland/workspaces": {
-    //     "disable-scroll": true,
-    //     "all-outputs": true,
-    //     "warp-on-scroll": false,
-    //     "format": "{name}: {icon}",
-    //     "format-icons": {
-    //         "1": "",
-    //         "2": "",
-    //         "3": "",
-    //         "4": "",
-    //         "5": "",
-    //         "urgent": "",
-    //         "focused": "",
-    //         "default": ""
-    //     }
-    // },
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "persistent-workspaces": { "*": 5 }
+    },
     "keyboard-state": {
         "numlock": true,
         "capslock": true,
@@ -118,8 +100,8 @@
         //   "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
         // }
     },
-    "clock#date": {
-        "format": "{:%H:%H}"
+    "clock#time": {
+        "format": "{:%H:%M}"
     },
     "clock#date": {
         "format": "{:%d %B %Y}",
@@ -151,14 +133,15 @@
             "warning": 30,
             "critical": 15
         },
-        "format":  "{icon}",
-        "format-full": "{icon}",
-        "format-charging": "",
-        "format-plugged": "",
-        "format-alt": "{time} {icon}",
+        "format":  "<span gravity=\"west\" gravity_hint=\"strong\" rise=\"7000\">{icon}</span>",
+        "format-full": "<span gravity=\"west\" gravity_hint=\"strong\" rise=\"7000\">{icon}</span>",
+        "format-charging": "<span gravity=\"west\" gravity_hint=\"strong\" rise=\"7000\">󰂄</span>",
+        "format-plugged": "󰚥",
+        "format-alt": "{time} <span gravity=\"west\" gravity_hint=\"strong\" rise=\"7000\">{icon}</span>",
         // "format-good": "", // An empty format will hide the module
         // "format-full": "",
-        "format-icons": ["", "", "", "", ""]
+        // icônes tournées à l'horizontale (borne à droite) via Pango "gravity"
+        "format-icons": ["󰂎", "󰁻", "󰁾", "󰂁", "󰁹"]
     },
     "battery#bat2": {
         "bat": "BAT2"
@@ -174,28 +157,39 @@
         "power-saver": ""
       }
     },
+    "bluetooth": {
+        "format": "󰂯",
+        "format-connected": "󰂱",
+        "format-off": "󰂲",
+        "format-disabled": "󰂲",
+        "format-no-controller": "󰂲",
+        "tooltip-format": "{controller_alias}\t{controller_address}\n{status}",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}"
+    },
     "network": {
         // "interface": "wlp2*", // (Optional) To force the use of this interface
         //"format-wifi": "{essid} ({signalStrength}%) ",
-	"format-wifi": "",
+        "format-wifi": "{icon}",
+        "format-icons": ["󰤯", "󰤟", "󰤢", "󰤥", "󰤨"],
         //"format-ethernet": "{ipaddr}/{cidr} ",
         //"tooltip-format": "{ifname} via {gwaddr} ",
         //"format-linked": "{ifname} (No IP) ",
-        "format-disconnected": "Disconnected ⚠",
+        "format-disconnected": "󰤭",
         //"format-alt": "{ifname}: {ipaddr}/{cidr}"
     },
     "pulseaudio": {
         // "scroll-step": 1, // %, can be a float
-        "format": "{icon} {format_source}",
-        "format-bluetooth": "{icon} {format_source}",
-        "format-bluetooth-muted": " {icon} {format_source}",
-        "format-muted": " {format_source}",
+        "format": "{icon}",
+        "format-bluetooth": "{icon}",
+        "format-bluetooth-muted": "󰝟 {icon}",
+        "format-muted": "󰝟",
         //"format-source": "",
         "format-source-muted": "",
         "format-icons": {
             "headphone": "",
-            "hands-free": "",
-            "headset": "",
+            "hands-free": "",
+            "headset": "",
             "phone": "",
             "portable": "",
             "car": "",
@@ -209,22 +203,24 @@
         "max-length": 40,
         "format-icons": {
             "spotify": "",
-            "default": "🎜"
+            "default": ""
         },
         "escape": true,
         "exec": "$HOME/.config/waybar/mediaplayer.py 2> /dev/null" // Script in resources folder
         // "exec": "$HOME/.config/waybar/mediaplayer.py --player spotify 2> /dev/null" // Filter player based on name
     },
     "custom/power": {
-        "format" : "⏻ ",
-		"tooltip": false,
-		"menu": "on-click",
-		"menu-file": "$HOME/.config/waybar/power_menu.xml", // Menu file in resources folder
-		"menu-actions": {
-			"shutdown": "shutdown",
-			"reboot": "reboot",
-			"suspend": "systemctl suspend",
-			"hibernate": "systemctl hibernate"
-		}
+        "format": "⏻",
+        "tooltip": false,
+        // menu intégré à Waybar (aucun paquet à installer), défini dans power_menu.xml
+        "menu": "on-click",
+        "menu-file": "$HOME/.config/waybar/power_menu.xml",
+        "menu-actions": {
+            // même commande que le raccourci de sortie dans hyprland.lua
+            "logout": "command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'",
+            "suspend": "systemctl suspend",
+            "reboot": "systemctl reboot",
+            "shutdown": "systemctl poweroff"
+        }
     }
 }
